@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarjeta Navideña</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='s.css') }}">
+</head>
+<body>
+    <main class="escena">
+        <div class="tarjeta" id="card" tabindex="0" role="button" aria-expanded="false" aria-label="Abrir tarjeta navideña">
+            <section class="interior">
+                <canvas id="casita"></canvas>
+                <div class="mensaje" id="mensaje">
+                    <h2>¡Feliz Navidad!</h2>
+                    <p>asasasasas</p>
+                    <p class="firma">sasas</p>
+                    <span class="pista-int">toca para cerrar</span>
+                </div>
+            </section>
+            <div class="portada">
+                <canvas id="tarjeta"></canvas>
+                <span class="pista">toca para abrir</span>
+            </div>
+        </div>
+    </main>
+    <script src="{{ url_for('static', filename='j.js') }}"></script>
+</body>
+</html>
