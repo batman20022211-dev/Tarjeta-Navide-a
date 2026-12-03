@@ -9,21 +9,32 @@
 <body>
     <main class="escena">
         <div class="tarjeta" id="card" tabindex="0" role="button" aria-expanded="false" aria-label="Abrir tarjeta navideña">
+
+            <!-- Página interior: casita de galleta y mensaje -->
             <section class="interior">
-                <canvas id="casita"></canvas>
+                <div class="casita-wrap">
+                    <canvas id="casita"></canvas>
+                    <button class="luna" id="luna" type="button" aria-pressed="true" aria-label="Pausar música" title="Pausar música"></button>
+                </div>
                 <div class="mensaje" id="mensaje">
                     <h2>¡Feliz Navidad!</h2>
-                    <p>asasasasas</p>
-                    <p class="firma">sasas</p>
+                    <p>Quizá no somos de hablar mucho, pero nos alegra que seas parte de las personas que hemos conocido.</p>
+                    <p class="firma">-De Saúl y Angélica</p>
                     <span class="pista-int">toca para cerrar</span>
                 </div>
             </section>
+
+            <!-- Portada: árbol de navidad -->
             <div class="portada">
                 <canvas id="tarjeta"></canvas>
                 <span class="pista">toca para abrir</span>
             </div>
+
         </div>
     </main>
+
+    <audio id="musica" src="{{ url_for('static', filename='Luis Miguel - Noche De Paz (Lyric Video).mp3') }}" loop preload="auto"></audio>
+
     <script src="{{ url_for('static', filename='j.js') }}"></script>
 </body>
 </html>

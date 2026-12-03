@@ -4,7 +4,9 @@
     --crema:#fff8e7;
     --cafe:#5a2d0c;
 }
+
 *{ box-sizing:border-box; }
+
 body{
     margin:0;
     min-height:100vh;
@@ -14,12 +16,15 @@ body{
     font-family:Georgia, "Times New Roman", serif;
     overflow-x:hidden;
 }
+
 .escena{
     width:100%;
     padding:16px;
     display:flex;
     justify-content:center;
 }
+
+/* Contenedor de la tarjeta (proporción 3:4) */
 .tarjeta{
     position:relative;
     width:min(86vw, 360px);
@@ -34,6 +39,7 @@ body{
     outline:3px dashed var(--dorado);
     outline-offset:6px;
 }
+
 .interior,
 .portada{
     position:absolute;
@@ -41,11 +47,15 @@ body{
     border-radius:10px;
     overflow:hidden;
 }
+
+/* Página de adentro (queda debajo de la portada) */
 .interior{
     background:var(--crema);
     display:flex;
     flex-direction:column;
 }
+
+/* Portada que gira como libro */
 .portada{
     transform-origin:left center;
     transition:transform 1.2s cubic-bezier(.6,.05,.25,1);
@@ -56,10 +66,15 @@ body{
 .tarjeta.abierta .portada{
     transform:rotateY(-180deg);
 }
+
 #tarjeta{
     width:100%;
     height:100%;
     display:block;
+}
+
+.casita-wrap{
+    position:relative;
 }
 #casita{
     width:100%;
@@ -67,6 +82,27 @@ body{
     aspect-ratio:360 / 340;
     display:block;
 }
+
+/* Botón invisible sobre la luna: pausa y reanuda la música */
+.luna{
+    position:absolute;
+    left:79.5%;
+    top:8%;
+    width:14%;
+    aspect-ratio:1 / 1;
+    padding:0;
+    border:0;
+    border-radius:50%;
+    background:transparent;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+}
+.luna:focus-visible{
+    outline:2px dashed var(--rojo);
+    outline-offset:3px;
+}
+
+/* Texto de la portada */
 .pista{
     position:absolute;
     left:0;
@@ -82,6 +118,8 @@ body{
     transition:opacity .4s;
 }
 .tarjeta.abierta .pista{ opacity:0; }
+
+/* Mensaje de la página interior */
 .mensaje{
     flex:1;
     display:flex;
@@ -126,6 +164,7 @@ body{
     text-transform:uppercase;
     opacity:.6;
 }
+
 @keyframes latido{
     0%, 100%{ opacity:.45; }
     50%{ opacity:1; }
