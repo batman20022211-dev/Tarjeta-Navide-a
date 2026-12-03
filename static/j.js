@@ -601,45 +601,59 @@
         return clamp01((tp - 7.4) / 0.5) - clamp01((tp - 11.0) / 0.5);
     }
 
+    // Silueta de la galletita: piernas y brazos gruesos con puntas redondeadas,
+    // torso y cabeza. Con holgura > 0 la silueta sale más grande (para el borde).
+    function trazaGalletita(g, brazo, holgura) {
+        g.lineWidth = 6 + holgura * 2;
+        g.lineCap = 'round';
+        g.beginPath();
+        // piernas (los pies quedan sobre (0,0))
+        g.moveTo(-4.5, -12); g.lineTo(-5.5, -3);
+        g.moveTo(4.5, -12); g.lineTo(5.5, -3);
+        // brazos (el derecho puede saludar)
+        g.moveTo(-5, -20); g.lineTo(-11, -14);
+        g.moveTo(5, -20); g.lineTo(5 + Math.cos(brazo) * 10, -20 + Math.sin(brazo) * 10);
+        g.stroke();
+        // torso
+        g.beginPath();
+        g.ellipse(0, -17, 7.5 + holgura, 8.5 + holgura, 0, 0, Math.PI * 2);
+        g.fill();
+        // cabeza
+        g.beginPath();
+        g.arc(0, -31, 6.5 + holgura, 0, Math.PI * 2);
+        g.fill();
+    }
+
     // Galletita de jengibre con los pies en (0,0)
     function dibujaGalletitaLocal(g, t, saluda) {
-        g.strokeStyle = '#8b5a2b';
-        g.fillStyle = '#c98a4b';
-        g.lineWidth = 3;
-        g.lineCap = 'round';
+        const brazo = saluda ? -1.2 + Math.sin(t * 9) * 0.5 : 0.5;
 
-        // piernas
-        g.beginPath();
-        g.moveTo(-3, -10); g.lineTo(-4, 0);
-        g.moveTo(3, -10); g.lineTo(4, 0);
-        g.stroke();
+        // borde tostado oscuro: la misma silueta, un poco más grande, va detrás
+        g.fillStyle = g.strokeStyle = '#7d4520';
+        trazaGalletita(g, brazo, 1.2);
 
-        // brazos (el derecho saluda)
-        const a = saluda ? -1.2 + Math.sin(t * 9) * 0.5 : 0.5;
-        g.beginPath();
-        g.moveTo(-5, -20); g.lineTo(-11, -13);
-        g.moveTo(5, -20); g.lineTo(5 + Math.cos(a) * 10, -20 + Math.sin(a) * 10);
-        g.stroke();
+        // relleno dorado
+        g.fillStyle = g.strokeStyle = '#d08a45';
+        trazaGalletita(g, brazo, 0);
 
-        // cuerpo y cabeza
+        // brillo suave para que parezca horneada y no plana
+        g.globalAlpha = 0.3;
+        g.fillStyle = '#f5d7a6';
         g.beginPath();
-        g.ellipse(0, -17, 6, 8, 0, 0, Math.PI * 2);
+        g.ellipse(-2.6, -35, 2.2, 1.2, -0.5, 0, Math.PI * 2);
         g.fill();
-        g.stroke();
-        g.beginPath();
-        g.arc(0, -31, 6, 0, Math.PI * 2);
-        g.fill();
-        g.stroke();
+        g.globalAlpha = 1;
 
-        // glaseado: botones, ojos y sonrisa
+        // glaseado blanco: botones, sonrisa y ojos
         g.fillStyle = '#fff';
-        [-20, -15, -11].forEach((yy) => {
+        [-21, -16, -11.5].forEach((yy) => {
             g.beginPath();
-            g.arc(0, yy, 1, 0, Math.PI * 2);
+            g.arc(0, yy, 1.1, 0, Math.PI * 2);
             g.fill();
         });
         g.strokeStyle = '#fff';
-        g.lineWidth = 1;
+        g.lineWidth = 1.2;
+        g.lineCap = 'round';
         g.beginPath();
         g.arc(0, -29, 3, Math.PI * 0.15, Math.PI * 0.85);
         g.stroke();
